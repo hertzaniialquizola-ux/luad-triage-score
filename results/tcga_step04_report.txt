@@ -1,0 +1,67 @@
+cohort rows from step 01: 488
+genes found: 25 of 25 | duplicated symbols: none | missing: none
+samples with RNA-seq: 488
+
+=== MISSING DATA per candidate feature (of 488) ===
+TMB           0
+SBS4          1
+CD274_meth    0
+IFNG_score    0
+WNT_score     0
+CD8A          0
+HLA_mean      0
+CNA_burden    0
+CD274_expr    0
+EGFR_mut      0
+
+rows with any missing candidate: 1  -> final model cohort n = 487 (paper: 487), deaths = 175
+                   PATIENT_ID  n_snv  SBS4
+SAMPLE_ID                                 
+TCGA-86-A4P8-01  TCGA-86-A4P8      0   NaN
+
+=== FEATURE SUMMARY (complete cases) ===
+              mean     sd  median    n
+TMB          7.367  7.422   5.105  487
+SBS4         0.530  0.259   0.578  487
+CD274_meth   0.118  0.059   0.106  487
+IFNG_score   8.726  1.286   8.716  487
+WNT_score    9.041  0.638   9.095  487
+CD8A         7.939  1.459   7.941  487
+HLA_mean    14.470  0.988  14.600  487
+CNA_burden   0.516  0.223   0.550  487
+CD274_expr   6.029  1.540   5.973  487
+EGFR_mut     0.125  0.331   0.000  487
+
+=== CHECKS against the submitted paper ===
+TMB: median 5.11 (paper median 5.53) | portal TMB_NONSYNONYMOUS median 7.03 | Spearman(own, portal) = 0.982
+EGFR-mutant tumours: 61 (paper: 62)
+IFNG_score vs CD8A: r = 0.90 (paper .90) | Ayers panel vs CD8A: r = 0.85 (paper .89)
+IFNG_score vs WNT_score (7gene): r = 0.23 (paper .19) | 8-gene WNT: r = 0.19
+SBS4 vs CD274 expression, all patients: r = 0.099, p = 0.029, n = 487 (paper r .099, p .026)
+   Spearman: rho = 0.071, p = 0.116
+CD274 mean log2 expression, hypermethylated (n=13) vs the rest: 4.13 vs 6.08 (paper 4.13 vs 6.08) | Mann-Whitney p = 5.9e-06
+Spearman CD274 methylation vs CD274 expression: rho = -0.40
+
+EGFR-mutant quadrants (z>0 = above cohort mean), n = 61  (paper: 38.7% / 30.6% / 12.9% for three of the quadrants)
+                      n   pct
+IFN-high / WNT-high  19  31.1
+IFN-high / WNT-low    7  11.5
+IFN-low / WNT-high   22  36.1
+IFN-low / WNT-low    13  21.3
+WNT-high among EGFR-mutant 67.2% vs wild-type 52.6% | Fisher exact p = 0.0388
+WNT_score EGFR-mutant vs wild-type: Mann-Whitney p = 0.0658
+
+=== SBS4 vs CD274 expression by clinical smoking group (reviewer Minor 1) ===
+never: n = 66  Pearson r = 0.098 (bootstrap 95% CI -0.165 to 0.341), p = 0.434 | Spearman rho = 0.025, p = 0.84
+ ever: n = 407  Pearson r = 0.078 (bootstrap 95% CI -0.018 to 0.173), p = 0.117 | Spearman rho = 0.064, p = 0.198
+Fisher z test, never vs ever: z = 0.15, p = 0.882   (a non-significant p means the data do NOT show the correlation differs by smoking)
+Interaction model CD274 ~ SBS4 * never: interaction beta = -0.006 (SE 0.136), p = 0.965
+
+SBS class by clinical smoking group (counts):
+sbs_class      Other  SBS1/5-dominant  SBS4-dominant
+smoking_group                                       
+ever              31               35            341
+never             10               32             24
+unknown            3                3              8
+
+subgroup sizes: never-smokers n = 66 (deaths 23), stage III-IV n = 102 (deaths 59), EGFR-mutant n = 61 (deaths 26)

@@ -1,0 +1,19 @@
+cohort,recipe,wnt,coefficients,group,n,deaths,C,lo,hi,paper_C
+GSE31210,max-mean probe,WNT: all genes with a probe,paper coefficients +0.065 / -0.02,all,204,30,0.4829804898298049,0.3729562738962544,0.5906806754312615,0.497
+GSE31210,max-mean probe,WNT: all genes with a probe,paper coefficients +0.065 / -0.02,never-smokers,105,12,0.6421514818880352,0.46038640332285186,0.8151525706940873,0.694
+GSE31210,max-mean probe,WNT: all genes with a probe,locked coefficients +0.146 / -0.061,all,204,30,0.4734329597343296,0.35977878561200827,0.5812183265341113,
+GSE31210,max-mean probe,WNT: all genes with a probe,locked coefficients +0.146 / -0.061,never-smokers,105,12,0.6399560922063666,0.445510855051679,0.8189362532947186,
+GSE31210,max-mean probe,WNT: 7-gene,paper coefficients +0.065 / -0.02,all,204,30,0.5197177251971773,0.4032552918886152,0.6295709522207413,
+GSE31210,max-mean probe,WNT: 7-gene,paper coefficients +0.065 / -0.02,never-smokers,105,12,0.7102085620197585,0.5838812513531068,0.8246455793469067,
+GSE31210,max-mean probe,WNT: 7-gene,locked coefficients +0.146 / -0.061,all,204,30,0.5076795350767953,0.3852432363219771,0.6207918429872729,
+GSE31210,max-mean probe,WNT: 7-gene,locked coefficients +0.146 / -0.061,never-smokers,105,12,0.7145993413830956,0.587752418626013,0.829880221104342,
+GSE31210,max-mean probe,CD274 alone,risk = expression,all,204,30,0.5743046907430469,0.4743868330512589,0.6715755729025904,0.412
+GSE31210,max-mean probe,CD274 alone,risk = expression,never-smokers,105,12,0.5488474204171241,0.3723096215230278,0.7085032144726022,0.363
+GSE68465,max-mean probe,WNT: all genes with a probe,paper coefficients +0.065 / -0.02,all,442,236,0.5257395690188913,0.483284187280242,0.568473504007029,
+GSE68465,max-mean probe,WNT: all genes with a probe,paper coefficients +0.065 / -0.02,never-smokers,49,21,0.573170731707317,0.38585254820681747,0.7065915123363696,
+GSE68465,max-mean probe,WNT: all genes with a probe,locked coefficients +0.146 / -0.061,all,442,236,0.5289862732365865,0.48735141280513655,0.5728644925764302,
+GSE68465,max-mean probe,WNT: all genes with a probe,locked coefficients +0.146 / -0.061,never-smokers,49,21,0.573170731707317,0.3903774782180832,0.7075154958677685,
+GSE68465,max-mean probe,WNT: 7-gene,paper coefficients +0.065 / -0.02,all,442,236,0.5257395690188913,0.483284187280242,0.568473504007029,
+GSE68465,max-mean probe,WNT: 7-gene,paper coefficients +0.065 / -0.02,never-smokers,49,21,0.573170731707317,0.38585254820681747,0.7065915123363696,
+GSE68465,max-mean probe,WNT: 7-gene,locked coefficients +0.146 / -0.061,all,442,236,0.5289862732365865,0.48735141280513655,0.5728644925764302,
+GSE68465,max-mean probe,WNT: 7-gene,locked coefficients +0.146 / -0.061,never-smokers,49,21,0.573170731707317,0.3903774782180832,0.7075154958677685,

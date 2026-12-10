@@ -1,0 +1,97 @@
+TCGA-LUAD analytic cohort for modelling: n = 487, deaths = 175, workers = 7, quick = False
+settings: seed 20261010; 10-fold CV stratified by event; 50 lambdas (log grid, ratio 1e-3); rule = min; bootstrap CI 1000; optimism bootstrap 200
+
+=== 1. SINGLE MARKERS (risk = the value itself; C < 0.5 means higher value goes with LONGER survival) ===
+   feature     C  C_lo  C_hi  HR_per_SD  HR_lo  HR_hi     p
+       TMB 0.502 0.455 0.547      1.007  0.866  1.171 0.929
+      SBS4 0.516 0.464 0.570      0.941  0.810  1.093 0.424
+CD274_meth 0.504 0.456 0.551      0.978  0.850  1.125 0.756
+IFNG_score 0.473 0.418 0.524      0.910  0.782  1.059 0.222
+ WNT_score 0.610 0.561 0.658      1.293  1.107  1.511 0.001
+      CD8A 0.470 0.420 0.517      0.904  0.778  1.051 0.189
+  HLA_mean 0.429 0.381 0.479      0.885  0.773  1.013 0.077
+CNA_burden 0.528 0.482 0.576      1.076  0.925  1.251 0.341
+CD274_expr 0.506 0.454 0.559      1.011  0.876  1.166 0.880
+  EGFR_mut 0.507 0.479 0.536      1.110  0.967  1.275 0.139
+
+=== 2. COX-LASSO ON ALL 10 CANDIDATES ===
+fit time 34s | chosen lambda (min) = 0.0436 | 1se-rule lambda = 0.0767
+mean out-of-fold C at chosen lambda = 0.619 (SE 0.023); at lambda_max (null model) = 0.534
+            coef_standardised  coef_per_raw_unit  retained  coef_1se_rule
+TMB                    0.0000             0.0000     False         0.0000
+SBS4                  -0.0000            -0.0000     False        -0.0000
+CD274_meth            -0.0000            -0.0000     False        -0.0000
+IFNG_score            -0.0000            -0.0000     False        -0.0000
+WNT_score              0.1461             0.2292      True         0.0324
+CD8A                  -0.0000            -0.0000     False        -0.0000
+HLA_mean              -0.0606            -0.0614      True        -0.0000
+CNA_burden             0.0000             0.0000     False         0.0000
+CD274_expr            -0.0000            -0.0000     False         0.0000
+EGFR_mut               0.0000             0.0000     False         0.0000
+retained (2): ['WNT_score', 'HLA_mean']
+APPARENT C-index of Triage Score (in the data it was fitted on): 0.630 (95% bootstrap CI 0.582-0.678; this CI ignores the model-selection step, so it is too narrow)
+
+CD274 expression alone (risk = log2 expression): C = 0.506
+Triage minus CD274 (apparent, same patients, paired bootstrap): dC = 0.124 (95% CI 0.049 to 0.195), p = 0.002
+
+=== 3. STABILITY OF THE SELECTED SET (same data, different random CV splits) ===
+            selected_in_n_splits  of
+TMB                            0  10
+SBS4                           0  10
+CD274_meth                     0  10
+IFNG_score                     0  10
+WNT_score                     10  10
+CD8A                           3  10
+HLA_mean                      10  10
+CNA_burden                     2  10
+CD274_expr                     0  10
+EGFR_mut                       6  10
+number selected per split: [2, 2, 2, 2, 3, 3, 3, 4, 5, 5] | lambdas: [0.0436, 0.0379, 0.0436, 0.0379, 0.0436, 0.0379, 0.0329, 0.0216, 0.0436, 0.0248]
+
+=== 4. INTERNAL VALIDATION A: HARRELL BOOTSTRAP OPTIMISM CORRECTION (200 resamples, whole pipeline each time) ===
+resamples used: 200 | mean optimism = 0.024 (SD 0.022) | time 323s
+apparent C = 0.630  ->  OPTIMISM-CORRECTED C = 0.607
+selection frequency across bootstrap resamples:
+               TMB  SBS4  CD274_meth  IFNG_score  WNT_score  CD8A  HLA_mean  CNA_burden  CD274_expr  EGFR_mut
+pct_selected  32.0  30.0        34.0        32.0       99.0  38.0      72.0        38.0        30.0      45.0
+features selected per resample: median 4, range 1-10
+CD274 alone C = 0.506 needs no correction (nothing is fitted). Corrected Triage minus CD274 = 0.101
+
+=== 5. INTERNAL VALIDATION B: NESTED 10-FOLD CROSS-VALIDATION (held-out folds never touch model building) ===
+ fold  n  deaths  C_triage  C_CD274
+    0 50      18     0.624    0.576
+    1 50      18     0.622    0.402
+    2 49      18     0.509    0.410
+    3 49      18     0.528    0.507
+    4 49      18     0.560    0.630
+    5 48      17     0.632    0.598
+    6 48      17     0.671    0.514
+    7 48      17     0.592    0.491
+    8 48      17     0.703    0.456
+    9 48      17     0.623    0.474
+mean held-out C: Triage 0.606 (SD across folds 0.061) | CD274 0.506
+
+=== 6. TWO RISK GROUPS (cutoff = TCGA median of the Triage risk, fixed) ===
+cutoff = -0.0036; high n = 243, low n = 244 | log-rank chi2 = 14.99, p = 0.0001 | HR high vs low = 1.81 (1.33-2.45)
+   low: deaths 69, KM median OS = 56.7 mo (46.7-86.0), survival at 36 / 60 mo = 0.74 / 0.44
+   high: deaths 106, KM median OS = 38.5 mo (31.2-52.6), survival at 36 / 60 mo = 0.53 / 0.38
+(this dichotomy is in-sample; the cutoff is only meaningful as a LOCKED rule applied to the validation cohorts)
+
+=== 7. MULTIVARIABLE COX (n = 475, deaths = 172) ===
+                    HR  HR_lo  HR_hi      p
+Triage (per SD)  1.357  1.156  1.594  0.000
+age (per 10 y)   1.072  0.918  1.252  0.379
+male             1.093  0.808  1.478  0.564
+stage III-IV     2.376  1.725  3.273  0.000
+
+=== 8. SUBGROUPS (descriptive; model fitted on all 487, so these C values are apparent and the groups are small) ===
+         group   n  deaths  C_triage    lo    hi  C_CD274   lo2   hi2
+ never-smokers  66      23     0.623 0.457 0.770    0.492 0.308 0.663
+  ever-smokers 407     142     0.632 0.584 0.683    0.514 0.462 0.570
+    stage I-II 383     116     0.606 0.544 0.665    0.519 0.447 0.579
+  stage III-IV 102      59     0.645 0.558 0.717    0.483 0.386 0.585
+   EGFR-mutant  61      26     0.698 0.537 0.836    0.359 0.216 0.519
+EGFR wild-type 426     149     0.620 0.566 0.674    0.522 0.460 0.570
+           all 487     175     0.630 0.582 0.677    0.506 0.452 0.559
+
+Saved: results/triage_fit_tcga.json (LOCKED model), tcga_triage_risk.csv, lasso_cv_curve_tcga.csv, tcga_univariable.csv, tcga_triage_subgroups.csv

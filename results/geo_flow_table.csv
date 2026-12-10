@@ -1,0 +1,9 @@
+cohort,step,n
+GSE31210,samples in series matrix,246
+GSE31210,primary lung tumours (normal lung removed),226
+GSE31210,valid overall-survival time,226
+GSE31210,after excluding 22 patients flagged 'exclude for prognosis analysis' (PRIMARY cohort),204
+GSE68465,samples in series matrix,462
+GSE68465,lung adenocarcinomas (normal lung removed),443
+GSE68465,known vital status,443
+GSE68465,valid overall-survival time,442

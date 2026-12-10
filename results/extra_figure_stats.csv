@@ -1,0 +1,26 @@
+figure,group_or_label,class,n_or_pct_a,n_total_or_pct_b,pct
+sigclass,All patients,SBS1/5-dominant,70.0,487.0,14.4
+sigclass,All patients,SBS4-dominant,373.0,487.0,76.6
+sigclass,All patients,Other,44.0,487.0,9.0
+sigclass,Never-smokers,SBS1/5-dominant,32.0,66.0,48.5
+sigclass,Never-smokers,SBS4-dominant,24.0,66.0,36.4
+sigclass,Never-smokers,Other,10.0,66.0,15.2
+sigclass,Ever-smokers,SBS1/5-dominant,35.0,407.0,8.6
+sigclass,Ever-smokers,SBS4-dominant,341.0,407.0,83.8
+sigclass,Ever-smokers,Other,31.0,407.0,7.6
+sigclass,EGFR-mutant,SBS1/5-dominant,25.0,61.0,41.0
+sigclass,EGFR-mutant,SBS4-dominant,29.0,61.0,47.5
+sigclass,EGFR-mutant,Other,7.0,61.0,11.5
+sigclass,EGFR wild-type,SBS1/5-dominant,45.0,426.0,10.6
+sigclass,EGFR wild-type,SBS4-dominant,344.0,426.0,80.8
+sigclass,EGFR wild-type,Other,37.0,426.0,8.7
+quadrant_7gene,Inflamed,EGFR-mutant,7.0,61.0,11.5
+quadrant_7gene,Excluded,EGFR-mutant,22.0,61.0,36.1
+quadrant_7gene,Mixed,EGFR-mutant,19.0,61.0,31.1
+quadrant_7gene,Desert,EGFR-mutant,13.0,61.0,21.3
+wnt_high_7gene,EGFR-mutant vs wild-type,,67.2,52.6,
+quadrant_8gene,Inflamed,EGFR-mutant,8.0,61.0,13.1
+quadrant_8gene,Excluded,EGFR-mutant,24.0,61.0,39.3
+quadrant_8gene,Mixed,EGFR-mutant,18.0,61.0,29.5
+quadrant_8gene,Desert,EGFR-mutant,11.0,61.0,18.0
+wnt_high_8gene,EGFR-mutant vs wild-type,,68.9,52.8,

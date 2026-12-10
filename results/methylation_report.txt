@@ -1,0 +1,17 @@
+CD274 mean beta (cg02823866 + cg19724470), n = 487: mean 0.118, median 0.106, IQR 0.086-0.132, 5th-95th pct 0.045-0.235, min 0.027, max 0.412
+Spearman(beta, CD274 expression) = -0.40  (probes separately: see results/cd274_methylation_step01.csv)
+
+Sweep of the hypermethylation threshold (expression gap shown only as a descriptive check):
+ threshold  n_hyper    pct  expr_hyper  expr_rest   diff mannwhitney_p  pct_hyper_IFN_at_or_below_median
+      0.15       81 16.632       4.789      6.277 -1.487       1.6e-15                            79.012
+      0.20       39  8.008       4.395      6.172 -1.776       2.4e-11                            84.615
+      0.25       23  4.723       4.268      6.117 -1.848       1.2e-08                            95.652
+      0.30       13  2.669       4.134      6.081 -1.947       5.9e-06                           100.000
+      0.35        6  1.232       3.858      6.056 -2.199       3.3e-04                           100.000
+
+Gaussian mixture on the mean beta: BIC for 1/2/3 components = -1367 / -1615 / -1610 (lower is better)
+2-component fit: means [0.102 0.222], weights [0.866 0.134]
+posterior of the high-methylation component crosses 0.5 at beta = 0.177
+
+At the paper's 0.30: 13 tumours (2.7%).  Mann-Whitney p for CD274 expression = 5.9e-06; 13 of 13 sit at or below the median IFN-g score.
+Use: report the descriptive statistics above (median, IQR), state that 0.30 was chosen a priori, cite a source if one exists, and show the sweep so a reader can see the conclusion does not hinge on the exact cut.

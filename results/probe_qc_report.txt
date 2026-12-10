@@ -1,0 +1,24 @@
+=== similarity of the 12-gene correlation pattern (Spearman) between TCGA and each array cohort ===
+GSE31210: n = 226; correlation of the 66 gene-pair correlations with TCGA: rho = 0.84
+GSE68465: n = 443; correlation of the 66 gene-pair correlations with TCGA: rho = 0.88
+
+=== within-cohort Spearman correlations: each gene with the HLA mean and with the WNT mean (mean of the OTHER genes) ===
+cohort          TCGA  GSE31210  GSE68465
+group gene                              
+HLA   HLA-A     0.72      0.41      0.63
+      HLA-B     0.87      0.67      0.82
+      HLA-C     0.78      0.69      0.79
+      HLA-DRA   0.77      0.56      0.75
+      HLA-DRB1  0.73      0.42      0.73
+WNT   CTNNB1    0.13      0.18      0.00
+      DKK1      0.13      0.05      0.01
+      FZD1      0.09     -0.11      0.01
+      LEF1      0.19      0.19      0.07
+      MYC       0.04     -0.08     -0.04
+      TCF7      0.20     -0.07      0.06
+      WNT5A     0.14     -0.05     -0.04
+
+mean spread (SD of the log2 gene score) per cohort - a tiny SD means the score barely varies and cannot rank patients:
+  TCGA: WNT score SD = 0.64, HLA score SD = 0.99
+  GSE31210: WNT score SD = 0.35, HLA score SD = 0.35
+  GSE68465: WNT score SD = 0.37, HLA score SD = 0.62

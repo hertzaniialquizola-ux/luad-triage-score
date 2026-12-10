@@ -1,0 +1,159 @@
+LOCKED model (fitted 2026-12-09 on TCGA-LUAD, n = 487): risk = 0.1461 x z(WNT score) -0.0606 x z(HLA mean)
+   WNT genes: ['CTNNB1', 'WNT5A', 'MYC', 'LEF1', 'TCF7', 'FZD1', 'DKK1'] | HLA genes: ['HLA-A', 'HLA-B', 'HLA-C', 'HLA-DRA', 'HLA-DRB1'] | higher risk = higher hazard
+
+=== FIXED PROBE SETS (probes present in BOTH GPL570 and GPL96, annotated to the gene; AFFX excluded) ===
+          probes_gpl570  probes_shared
+gene                                  
+CTNNB1                3              1
+WNT5A                 2              2
+MYC                   1              1
+LEF1                  3              3
+TCF7                  2              2
+FZD1                  3              2
+DKK1                  1              1
+HLA-A                 2              2
+HLA-B                 3              3
+HLA-C                 4              4
+HLA-DRA               2              2
+HLA-DRB1              6              5
+CD274                 2              0
+probes annotated to more than one gene symbol (cross-hybridisation risk; kept, listed in geo_probe_table.csv): ['204670_x_at', '208306_x_at', '209312_x_at', '215193_x_at', '221491_x_at']
+
+=== GSE31210 (GPL570, Okayama et al.; resected stage I-II lung adenocarcinoma, Japan) ===
+
+################ GSE31210: n = 204, deaths = 30 ################
+Kaplan-Meier median OS: not reached | median follow-up (reverse KM): 61.9 mo (60.7-63.9) | median of observed times: 60.5 | survival at 36/60 mo: 0.92 / 0.85
+correlation of the two scores in this cohort: WNT vs HLA r = -0.04
+
+LOCKED TRIAGE SCORE, C-index = 0.555 (95% bootstrap CI 0.451-0.662), n = 204, deaths = 30
+   sensitivity - TCGA means/SDs applied unchanged: C = 0.580 (0.475-0.686)
+   WNT score alone (risk = WNT): C = 0.619 (0.517-0.725)
+   HLA mean alone (risk = HLA): C = 0.634 (0.525-0.740)
+   CD274 expression alone (risk = log2 expression, probes ['223834_at', '227458_at']): C = 0.584 (0.478-0.685)
+   Triage minus CD274, same patients (paired bootstrap): dC = -0.028 (95% CI -0.144 to 0.104), p = 0.638
+calibration slope (Cox coefficient on the locked linear predictor; 1.0 = perfect, <1 = TCGA effect too strong here): 1.24 (95% CI -0.94 to 3.43), p = 0.265
+hazard ratio per SD of the linear predictor: 1.22 (0.86-1.74), p = 0.2652
+
+risk groups - within-cohort median split (PRIMARY): high n = 102, low n = 102
+   log-rank chi2 = 1.51, p = 0.2188; HR high vs low = 1.58 (0.76-3.27)
+   low: deaths 12; KM median = not reached; survival at 36/60 mo = 0.94 / 0.88
+   high: deaths 18; KM median = not reached; survival at 36/60 mo = 0.90 / 0.83
+
+risk groups - TCGA-scale risk with the fixed TCGA cutoff (sensitivity): high n = 142, low n = 62
+   log-rank chi2 = 2.07, p = 0.1498; HR high vs low = 1.91 (0.78-4.67)
+   low: deaths 6; KM median = not reached; survival at 36/60 mo = 0.97 / 0.89
+   high: deaths 24; KM median = not reached; survival at 36/60 mo = 0.90 / 0.84
+
+multivariable Cox (n = 204, deaths = 30), covariates ['age', 'male', 'stage2']:
+                    HR  HR_lo  HR_hi      p
+Triage (per SD)  1.066  0.730  1.557  0.742
+age              1.030  0.980  1.082  0.251
+male             1.486  0.714  3.091  0.290
+stage2           4.099  1.963  8.559  0.000
+
+subgroups (locked score, C-index; descriptive - small groups give very wide intervals):
+         group   n  deaths     C    lo    hi note
+           all 204      30 0.555 0.451 0.662     
+ never-smokers 105      12 0.701 0.550 0.818     
+  ever-smokers  99      18 0.511 0.365 0.655     
+   EGFR-mutant 116      12 0.494 0.321 0.674     
+EGFR wild-type  88      18 0.548 0.417 0.671     
+       stage I 162      16 0.585 0.439 0.714     
+      stage II  42      14 0.481 0.310 0.651     
+
+----- SENSITIVITY: GSE31210 keeping the flagged patients -----
+
+################ GSE31210_all226: n = 226, deaths = 35 ################
+Kaplan-Meier median OS: not reached | median follow-up (reverse KM): 61.6 mo (60.2-63.1) | median of observed times: 58.2 | survival at 36/60 mo: 0.91 / 0.84
+correlation of the two scores in this cohort: WNT vs HLA r = -0.03
+
+LOCKED TRIAGE SCORE, C-index = 0.521 (95% bootstrap CI 0.414-0.622), n = 226, deaths = 35
+   sensitivity - TCGA means/SDs applied unchanged: C = 0.541 (0.435-0.645)
+   WNT score alone (risk = WNT): C = 0.580 (0.476-0.682)
+   HLA mean alone (risk = HLA): C = 0.623 (0.524-0.719)
+   CD274 expression alone (risk = log2 expression, probes ['223834_at', '227458_at']): C = 0.589 (0.495-0.674)
+   Triage minus CD274, same patients (paired bootstrap): dC = -0.067 (95% CI -0.188 to 0.057), p = 0.268
+calibration slope (Cox coefficient on the locked linear predictor; 1.0 = perfect, <1 = TCGA effect too strong here): 0.60 (95% CI -1.45 to 2.65), p = 0.568
+hazard ratio per SD of the linear predictor: 1.10 (0.79-1.53), p = 0.5678
+
+risk groups - within-cohort median split (PRIMARY): high n = 113, low n = 113
+   log-rank chi2 = 0.35, p = 0.5567; HR high vs low = 1.22 (0.63-2.37)
+   low: deaths 16; KM median = not reached; survival at 36/60 mo = 0.92 / 0.85
+   high: deaths 19; KM median = not reached; survival at 36/60 mo = 0.90 / 0.83
+
+risk groups - TCGA-scale risk with the fixed TCGA cutoff (sensitivity): high n = 158, low n = 68
+   log-rank chi2 = 1.18, p = 0.2776; HR high vs low = 1.54 (0.70-3.40)
+   low: deaths 8; KM median = not reached; survival at 36/60 mo = 0.95 / 0.86
+   high: deaths 27; KM median = not reached; survival at 36/60 mo = 0.89 / 0.83
+
+multivariable Cox (n = 226, deaths = 35), covariates ['age', 'male', 'stage2']:
+                    HR  HR_lo  HR_hi      p
+Triage (per SD)  0.973  0.682  1.388  0.880
+age              1.033  0.985  1.083  0.184
+male             1.326  0.673  2.611  0.415
+stage2           4.235  2.152  8.336  0.000
+
+subgroups (locked score, C-index; descriptive - small groups give very wide intervals):
+         group   n  deaths     C    lo    hi note
+           all 226      35 0.521 0.414 0.622     
+ never-smokers 115      15 0.567 0.398 0.731     
+  ever-smokers 111      20 0.516 0.390 0.656     
+   EGFR-mutant 127      14 0.463 0.290 0.648     
+EGFR wild-type  99      21 0.513 0.383 0.635     
+       stage I 168      17 0.593 0.454 0.727     
+      stage II  58      18 0.451 0.287 0.593     
+
+=== GSE68465 (GPL96, Shedden et al. / Director's Challenge; resected lung adenocarcinoma, 4 US sites) ===
+
+################ GSE68465: n = 442, deaths = 236 ################
+Kaplan-Meier median OS: 70.5 mo (59.1-78.5) | median follow-up (reverse KM): 76.0 mo (71.8-82.5) | median of observed times: 47.0 | survival at 36/60 mo: 0.68 / 0.55
+correlation of the two scores in this cohort: WNT vs HLA r = 0.07
+
+LOCKED TRIAGE SCORE, C-index = 0.528 (95% bootstrap CI 0.485-0.569), n = 442, deaths = 236
+   sensitivity - TCGA means/SDs applied unchanged: C = 0.528 (0.485-0.570)
+   WNT score alone (risk = WNT): C = 0.518 (0.476-0.559)
+   HLA mean alone (risk = HLA): C = 0.455 (0.416-0.494)
+   CD274 comparator: NOT AVAILABLE in this cohort (GPL96 / HG-U133A has no CD274 probe set).
+calibration slope (Cox coefficient on the locked linear predictor; 1.0 = perfect, <1 = TCGA effect too strong here): 0.13 (95% CI -0.71 to 0.96), p = 0.763
+hazard ratio per SD of the linear predictor: 1.02 (0.90-1.16), p = 0.7630
+
+risk groups - within-cohort median split (PRIMARY): high n = 221, low n = 221
+   log-rank chi2 = 0.19, p = 0.6598; HR high vs low = 0.94 (0.73-1.22)
+   low: deaths 122; KM median = 65.2 mo; survival at 36/60 mo = 0.70 / 0.53
+   high: deaths 114; KM median = 71.0 mo; survival at 36/60 mo = 0.65 / 0.57
+
+risk groups - TCGA-scale risk with the fixed TCGA cutoff (sensitivity): high n = 50, low n = 392
+   log-rank chi2 = 3.15, p = 0.0758; HR high vs low = 1.41 (0.96-2.05)
+   low: deaths 205; KM median = 71.0 mo; survival at 36/60 mo = 0.69 / 0.56
+   high: deaths 31; KM median = 56.0 mo; survival at 36/60 mo = 0.55 / 0.45
+
+multivariable Cox (n = 426, deaths = 225), covariates ['age', 'male', 'node_pos', 'chemo']:
+                    HR  HR_lo  HR_hi      p
+Triage (per SD)  1.008  0.882  1.151  0.907
+age              1.035  1.020  1.050  0.000
+male             1.512  1.154  1.982  0.003
+node_pos         2.768  2.096  3.656  0.000
+chemo            1.520  1.113  2.075  0.008
+
+subgroups (locked score, C-index; descriptive - small groups give very wide intervals):
+              group   n  deaths     C    lo    hi note
+                all 442     236 0.528 0.485 0.569     
+      never-smokers  49      21 0.559 0.394 0.716     
+       ever-smokers 300     159 0.558 0.509 0.609     
+node-negative (pN0) 299     129 0.526 0.470 0.582     
+      node-positive 140     106 0.528 0.463 0.588     
+  no adjuvant chemo 340     162 0.528 0.477 0.578     
+     adjuvant chemo  89      64 0.541 0.450 0.632     
+
+=== PATIENT FLOW ===
+  cohort                                                                                  step   n
+GSE31210                                                              samples in series matrix 246
+GSE31210                                            primary lung tumours (normal lung removed) 226
+GSE31210                                                           valid overall-survival time 226
+GSE31210 after excluding 22 patients flagged 'exclude for prognosis analysis' (PRIMARY cohort) 204
+GSE68465                                                              samples in series matrix 462
+GSE68465                                            lung adenocarcinomas (normal lung removed) 443
+GSE68465                                                                    known vital status 443
+GSE68465                                                           valid overall-survival time 442
+
+Saved: results/geo_validation_summary.csv, geo_flow_table.csv, geo_probe_table.csv, geo_patients_*.csv

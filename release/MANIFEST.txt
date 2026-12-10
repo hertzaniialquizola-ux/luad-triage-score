@@ -1,0 +1,30 @@
+MANIFEST - NHSJS Reports revision (re-analysis of TCGA-LUAD, GSE31210, GSE68465)
+generated: 2026-12-09 21:34
+python 3.13.9 on macOS-27.2-arm64-arm-64bit-Mach-O
+
+numpy==2.3.5
+pandas==2.3.3
+scipy==1.18.1
+scikit-learn==1.7.2
+matplotlib==3.10.6
+seaborn==0.13.2
+lifelines==0.30.3
+openpyxl==3.1.5
+
+random seed (config.SEED) = 20261010; GEO seed = 20261011
+
+INPUT FILES (sha256 | bytes | file modified time = download/extract date)
+2c347251474ec48a365e9b9dcd3b86a7106a6bbf69469ec4b740ba4d92695df7 |      158,342 | 2026-10-10 | data/tcga_luad_pan_can_atlas_2018/data_clinical_patient.txt
+b443896a6aed8256f3aa1b5e2f41e700392c76461be10936d2c344988bc5d84e |      111,469 | 2026-10-10 | data/tcga_luad_pan_can_atlas_2018/data_clinical_sample.txt
+a08847f9536886be6de4399caabf87202afacf19ee79f0500284020d58827079 |  232,136,490 | 2026-10-10 | data/tcga_luad_pan_can_atlas_2018/data_mutations.txt
+de8e782877b5239af448eaf8e8658b36d7cc32981cc040f97921ceac9c7a5a55 |   73,411,929 | 2026-10-10 | data/tcga_luad_pan_can_atlas_2018/data_mrna_seq_v2_rsem.txt
+a8d57404e489629de65c1ab585f16a82fdb0e3383fcd3549dcdf151cc8b6a18a |   29,297,916 | 2026-10-10 | data/tcga_luad_pan_can_atlas_2018/data_cna.txt
+9097ae8c1c3b9d5711b42bb7540fdbbd4fc37cba8014564e0ffd9bdad04a6d22 |  234,036,793 | 2026-10-10 | data/tcga_luad_pan_can_atlas_2018/data_methylation_hm27_hm450_merged.txt
+4493f99dd20c2f61085e1d617aaa0db4f059a2518130248a5dd8d89b87b03911 |      115,983 | 2026-10-10 | data/tcga_luad_pan_can_atlas_2018/exposure.tsv
+ecbfa3a4ac145d06b2b42508a05d0c7123fbb4ab681d2b94d6e6330a9b69aa7f |   79,501,274 | 2026-10-10 | data/geo/GPL570-55999.txt
+26eb1b2d548202c87b61b2b0c071d7f3acc70b0baf989b9e1fead52573e0c903 |   45,127,105 | 2026-10-10 | data/geo/GPL96-57554.txt
+6d74024711fcb64ce6a6db3565682045e140b60ecdc8c214302e25b8f92847fb |   59,914,213 | 2026-10-10 | data/geo/GSE31210_series_matrix.txt.gz
+f4a74ef436302e016029df8cea8e01a1a36c98d087501c78668e05727d38bdbf |   36,648,454 | 2026-10-10 | data/geo/GSE68465_series_matrix.txt.gz
+9d9c212cc14aa660da1b7fd9e60e696c8e2c885a7606c27d20ad8997954554ea |      151,235 | 2026-10-10 | data/cosmic/COSMIC_v3.3.1_SBS_GRCh37.txt
+
+Public sources: TCGA-LUAD PanCancer Atlas 2018 (cBioPortal, luad_tcga_pan_can_atlas_2018); GDC clinical exposure table; GEO GSE31210, GSE68465, platforms GPL570, GPL96; COSMIC v3.3.1 SBS GRCh37 signatures.

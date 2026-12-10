@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "Analysis code: A Multi-Omic Prognostic Score Compared with CD274 Expression in Lung Adenocarcinoma"
+type: software
+authors:
+  - family-names: "Alquizola"
+    given-names: "Hertzan II"
+version: "1.0.0"
+date-released: "2026-12-09"
+license: MIT

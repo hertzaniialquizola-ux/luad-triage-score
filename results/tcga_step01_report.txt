@@ -1,0 +1,39 @@
+clinical patients: 566   clinical samples: 566
+SAMPLE_TYPE values: {'Primary': 566}
+primary-tumour (-01) samples: 566
+
+=== PATIENT FLOW (this run vs submitted paper) ===
+                                                                  step  n_this_run  n_in_submitted_paper       note
+                                       Clinical annotations (patients)         566                 566.0           
+                Mutations (WES): samples present among primary tumours         562                 562.0           
+                   RNA-seq RSEM: samples present among primary tumours         510                 510.0           
+           Copy number (GISTIC): samples present among primary tumours         511                 511.0           
+Methylation (HM27/HM450 merged): samples present among primary tumours         562                 562.0           
+                   cumulative complete after requiring Mutations (WES)         562                   NaN  dropped 4
+                      cumulative complete after requiring RNA-seq RSEM         506                   NaN dropped 56
+              cumulative complete after requiring Copy number (GISTIC)         503                   NaN  dropped 3
+   cumulative complete after requiring Methylation (HM27/HM450 merged)         501                   NaN  dropped 2
+           after requiring valid OS_MONTHS > 0 (final analytic cohort)         488                 487.0 dropped 13
+
+=== DESCRIPTIVES: this run vs submitted paper ===
+             item this_run   paper
+analytic cohort n      488     487
+            males      226     226
+          females      262     261
+       median age     66.0      66
+      age Q1 / Q3  59 / 73 59 / 73
+           deaths      175     175
+       stage I-II      383     383
+     stage III-IV      103     102
+    stage missing        2       2
+
+=== SURVIVAL SUMMARIES (months) - three different quantities ===
+median of observed times, everybody (what the paper's 21.5 probably is): 21.5
+Kaplan-Meier median overall survival: 49.28165171  (95% CI 41.6 - 58.5)
+median follow-up (reverse Kaplan-Meier): 28.7  (95% CI 26.0 - 32.5)
+survival at 12 / 24 / 36 / 60 months: 0.88 / 0.75 / 0.63 / 0.41
+
+=== CD274 PROMOTER METHYLATION in the analytic cohort (mean of the 2 probes) ===
+n with both probes: 488   median 0.106   Q1-Q3 0.087-0.132   5th-95th pct 0.045-0.235   max 0.412
+tumours with mean beta > 0.3: 13   (paper: median .118, 'IQR' .027-.412, 13 tumours > .30)
+tumours with mean beta > 0.412 (the paper's 'upper quartile'): 1

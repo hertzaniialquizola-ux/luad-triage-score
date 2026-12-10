@@ -1,0 +1,11 @@
+step,n_this_run,n_in_submitted_paper,note
+Clinical annotations (patients),566,566.0,
+Mutations (WES): samples present among primary tumours,562,562.0,
+RNA-seq RSEM: samples present among primary tumours,510,510.0,
+Copy number (GISTIC): samples present among primary tumours,511,511.0,
+Methylation (HM27/HM450 merged): samples present among primary tumours,562,562.0,
+  cumulative complete after requiring Mutations (WES),562,,dropped 4
+  cumulative complete after requiring RNA-seq RSEM,506,,dropped 56
+  cumulative complete after requiring Copy number (GISTIC),503,,dropped 3
+  cumulative complete after requiring Methylation (HM27/HM450 merged),501,,dropped 2
+  after requiring valid OS_MONTHS > 0 (final analytic cohort),488,487.0,dropped 13
